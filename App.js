@@ -155,6 +155,35 @@ export default function App() {
       return;
     }
 
+    function PasswordInput({ label, value, onChangeText, placeholder = 'Ingresá tu contraseña' }) {
+  const [mostrar, setMostrar] = useState(false);
+
+  return (
+    <View style={{ marginBottom: 14 }}>
+      <Text style={styles.label}>{label}</Text>
+      <View style={styles.passwordWrapper}>
+        <TextInput
+          style={styles.passwordInput}
+          placeholder={placeholder}
+          placeholderTextColor="#64748b"
+          secureTextEntry={!mostrar}
+          autoCapitalize="none"
+          autoCorrect={false}
+          value={value}
+          onChangeText={onChangeText}
+        />
+        <TouchableOpacity
+          style={styles.eyeButton}
+          onPress={() => setMostrar((prev) => !prev)}
+          accessibilityLabel={mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+        >
+          <Text style={styles.eyeIcon}>{mostrar ? '🙈' : '👁️'}</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+}
+
     setCargandoAuth(true);
     try {
       const response = await fetch(`${API_URL}/api/login`, {
@@ -216,6 +245,35 @@ export default function App() {
       );
       return;
     }
+
+    function PasswordInput({ label, value, onChangeText, placeholder = 'Ingresá tu contraseña' }) {
+  const [mostrar, setMostrar] = useState(false);
+
+  return (
+    <View style={{ marginBottom: 14 }}>
+      <Text style={styles.label}>{label}</Text>
+      <View style={styles.passwordWrapper}>
+        <TextInput
+          style={styles.passwordInput}
+          placeholder={placeholder}
+          placeholderTextColor="#64748b"
+          secureTextEntry={!mostrar}
+          autoCapitalize="none"
+          autoCorrect={false}
+          value={value}
+          onChangeText={onChangeText}
+        />
+        <TouchableOpacity
+          style={styles.eyeButton}
+          onPress={() => setMostrar((prev) => !prev)}
+          accessibilityLabel={mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+        >
+          <Text style={styles.eyeIcon}>{mostrar ? '🙈' : '👁️'}</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+}
 
     if (passClean !== regConfirmPassword.trim()) {
       setMensajeError('Las contraseñas no coinciden.');
@@ -528,6 +586,12 @@ export default function App() {
 
                   {/* Indicadores de validación de contraseña */}
                   <View style={styles.validationBox}>
+                  <PasswordInput
+  label="Contraseña"
+  value={regPassword}
+  onChangeText={setRegPassword}
+  placeholder="Creá una contraseña segura"
+/>
                     <Text
                       style={[
                         styles.validationRule,
@@ -1061,6 +1125,29 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
   },
+  //ocultar/mostrar contraseña
+  passwordWrapper: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  backgroundColor: '#0f172a',
+  borderWidth: 1,
+  borderColor: '#334155',
+  borderRadius: 10,
+},
+passwordInput: {
+  flex: 1,
+  paddingHorizontal: 14,
+  paddingVertical: 11,
+  color: '#f8fafc',
+  fontSize: 15,
+},
+eyeButton: {
+  paddingHorizontal: 12,
+  paddingVertical: 10,
+},
+eyeIcon: {
+  fontSize: 18,
+},
 
   // Principal
   container: {
