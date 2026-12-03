@@ -16,7 +16,7 @@ import { StatusBar } from 'expo-status-bar';
 import * as ImagePicker from 'expo-image-picker';
 import * as ImageManipulator from 'expo-image-manipulator';
 
-// Reemplazá por la URL real de tu backend en Render
+// URL del backend en Render
 const API_URL = 'https://nutriscan-backend-pl84.onrender.com';
 
 const storage = {
@@ -38,27 +38,87 @@ const storage = {
   },
 };
 
-// Catálogo base del Top 3 por categoría (se puede combinar con datos del backend)
+// Catálogo base del Top 3 por categoría
 const TOP_SALUDABLES_POR_CATEGORIA = {
   'Lácteos y Bebidas': [
-    { puesto: 1, nombre: 'Yogur Natural Descremado sin Azúcar', puntaje: 94, detalle: 'Alto en proteínas, 0% azúcares agregados y bajo en sodio.' },
-    { puesto: 2, nombre: 'Leche Parcialmente Descremada Fortificada', puntaje: 89, detalle: 'Buen aporte de calcio y proteínas sin exceso de grasas saturadas.' },
-    { puesto: 3, nombre: 'Bebida de Almendras Sin Azúcar Agregada', puntaje: 85, detalle: 'Baja en calorías y libre de azúcares libres.' },
+    {
+      puesto: 1,
+      nombre: 'Yogur Natural Descremado sin Azúcar',
+      puntaje: 94,
+      detalle: 'Alto en proteínas, 0% azúcares agregados y bajo en sodio.',
+    },
+    {
+      puesto: 2,
+      nombre: 'Leche Parcialmente Descremada Fortificada',
+      puntaje: 89,
+      detalle: 'Buen aporte de calcio y proteínas sin exceso de grasas saturadas.',
+    },
+    {
+      puesto: 3,
+      nombre: 'Bebida de Almendras Sin Azúcar Agregada',
+      puntaje: 85,
+      detalle: 'Baja en calorías y libre de azúcares libres.',
+    },
   ],
   'Cereales y Panificados': [
-    { puesto: 1, nombre: 'Avena Arrollada Tradicional 100% Integral', puntaje: 96, detalle: 'Rica en fibra soluble (betaglucanos) y sin sodio agregado.' },
-    { puesto: 2, nombre: 'Pan Integral de Masa Madre con Semillas', puntaje: 86, detalle: 'Alto contenido de fibra y bajo índice glucémico.' },
-    { puesto: 3, nombre: 'Tostadas de Arroz Integral Sin Sal', puntaje: 82, detalle: 'Muy bajas en grasas saturadas y sodio.' },
+    {
+      puesto: 1,
+      nombre: 'Avena Arrollada Tradicional 100% Integral',
+      puntaje: 96,
+      detalle: 'Rica en fibra soluble (betaglucanos) y sin sodio agregado.',
+    },
+    {
+      puesto: 2,
+      nombre: 'Pan Integral de Masa Madre con Semillas',
+      puntaje: 86,
+      detalle: 'Alto contenido de fibra y bajo índice glucémico.',
+    },
+    {
+      puesto: 3,
+      nombre: 'Tostadas de Arroz Integral Sin Sal',
+      puntaje: 82,
+      detalle: 'Muy bajas en grasas saturadas y sodio.',
+    },
   ],
   'Snacks y Frutos Secos': [
-    { puesto: 1, nombre: 'Mix de Nueces, Almendras y Avellanas Naturales', puntaje: 93, detalle: 'Grasas saludables, fibra y proteínas sin sal ni frituras.' },
-    { puesto: 2, nombre: 'Garbanzos Crocantes Horneados con Especias', puntaje: 87, detalle: 'Excelente fuente de proteína vegetal y fibra.' },
-    { puesto: 3, nombre: 'Barrita de Cereales Integrales y Semillas (Sin Jarabe)', puntaje: 80, detalle: 'Endulzada naturalmente y moderada en calorías.' },
+    {
+      puesto: 1,
+      nombre: 'Mix de Nueces, Almendras y Avellanas Naturales',
+      puntaje: 93,
+      detalle: 'Grasas saludables, fibra y proteínas sin sal ni frituras.',
+    },
+    {
+      puesto: 2,
+      nombre: 'Garbanzos Crocantes Horneados con Especias',
+      puntaje: 87,
+      detalle: 'Excelente fuente de proteína vegetal y fibra.',
+    },
+    {
+      puesto: 3,
+      nombre: 'Barrita de Cereales Integrales y Semillas (Sin Jarabe)',
+      puntaje: 80,
+      detalle: 'Endulzada naturalmente y moderada en calorías.',
+    },
   ],
   'Conservas y Almacén': [
-    { puesto: 1, nombre: 'Lentejas o Porotos al Natural (Bajos en Sodio)', puntaje: 92, detalle: 'Alta densidad nutricional, fibra y hierro.' },
-    { puesto: 2, nombre: 'Atún al Natural en Agua', puntaje: 88, detalle: 'Proteína magra de alto valor biológico y Omega-3.' },
-    { puesto: 3, nombre: 'Puré de Tomate Natural Sin Sal Agregada', puntaje: 84, detalle: 'Sin conservantes ni azúcares ocultos.' },
+    {
+      puesto: 1,
+      nombre: 'Lentejas o Porotos al Natural (Bajos en Sodio)',
+      puntaje: 92,
+      detalle: 'Alta densidad nutricional, fibra y hierro.',
+    },
+    {
+      puesto: 2,
+      nombre: 'Atún al Natural en Agua',
+      puntaje: 88,
+      detalle: 'Proteína magra de alto valor biológico y Omega-3.',
+    },
+    {
+      puesto: 3,
+      nombre: 'Puré de Tomate Natural Sin Sal Agregada',
+      puntaje: 84,
+      detalle: 'Sin conservantes ni azúcares ocultos.',
+    },
   ],
 };
 
@@ -70,6 +130,35 @@ function NutriScanLogo({ size = 'normal' }) {
         <View style={[styles.logoLeaf, isSmall && styles.logoLeafSmall]}>
           <View style={styles.logoLeafVein} />
         </View>
+      </View>
+    </View>
+  );
+}
+
+function PasswordInput({ label, value, onChangeText, placeholder = 'Ingresá tu contraseña' }) {
+  const [mostrar, setMostrar] = useState(false);
+
+  return (
+    <View style={{ marginBottom: 14 }}>
+      <Text style={styles.label}>{label}</Text>
+      <View style={styles.passwordWrapper}>
+        <TextInput
+          style={styles.passwordInput}
+          placeholder={placeholder}
+          placeholderTextColor="#64748b"
+          secureTextEntry={!mostrar}
+          autoCapitalize="none"
+          autoCorrect={false}
+          value={value}
+          onChangeText={onChangeText}
+        />
+        <TouchableOpacity
+          style={styles.eyeButton}
+          onPress={() => setMostrar((prev) => !prev)}
+          accessibilityLabel={mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+        >
+          <Text style={styles.eyeIcon}>{mostrar ? '🙈' : '👁️'}</Text>
+        </TouchableOpacity>
       </View>
     </View>
   );
@@ -131,13 +220,11 @@ export default function App() {
   };
 
   // Validación de contraseña segura
-  const validarPassword = (pass) => {
-    return {
-      longitud: pass.length >= 8,
-      mayuscula: /[A-Z]/.test(pass),
-      numero: /[0-9]/.test(pass),
-    };
-  };
+  const validarPassword = (pass) => ({
+    longitud: pass.length >= 8,
+    mayuscula: /[A-Z]/.test(pass),
+    numero: /[0-9]/.test(pass),
+  });
 
   const reglasPass = validarPassword(regPassword);
   const passwordValida = reglasPass.longitud && reglasPass.mayuscula && reglasPass.numero;
@@ -154,35 +241,6 @@ export default function App() {
       setMensajeError('Ingresá tu mail y contraseña.');
       return;
     }
-
-    function PasswordInput({ label, value, onChangeText, placeholder = 'Ingresá tu contraseña' }) {
-  const [mostrar, setMostrar] = useState(false);
-
-  return (
-    <View style={{ marginBottom: 14 }}>
-      <Text style={styles.label}>{label}</Text>
-      <View style={styles.passwordWrapper}>
-        <TextInput
-          style={styles.passwordInput}
-          placeholder={placeholder}
-          placeholderTextColor="#64748b"
-          secureTextEntry={!mostrar}
-          autoCapitalize="none"
-          autoCorrect={false}
-          value={value}
-          onChangeText={onChangeText}
-        />
-        <TouchableOpacity
-          style={styles.eyeButton}
-          onPress={() => setMostrar((prev) => !prev)}
-          accessibilityLabel={mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña'}
-        >
-          <Text style={styles.eyeIcon}>{mostrar ? '🙈' : '👁️'}</Text>
-        </TouchableOpacity>
-      </View>
-    </View>
-  );
-}
 
     setCargandoAuth(true);
     try {
@@ -245,35 +303,6 @@ export default function App() {
       );
       return;
     }
-
-    function PasswordInput({ label, value, onChangeText, placeholder = 'Ingresá tu contraseña' }) {
-  const [mostrar, setMostrar] = useState(false);
-
-  return (
-    <View style={{ marginBottom: 14 }}>
-      <Text style={styles.label}>{label}</Text>
-      <View style={styles.passwordWrapper}>
-        <TextInput
-          style={styles.passwordInput}
-          placeholder={placeholder}
-          placeholderTextColor="#64748b"
-          secureTextEntry={!mostrar}
-          autoCapitalize="none"
-          autoCorrect={false}
-          value={value}
-          onChangeText={onChangeText}
-        />
-        <TouchableOpacity
-          style={styles.eyeButton}
-          onPress={() => setMostrar((prev) => !prev)}
-          accessibilityLabel={mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña'}
-        >
-          <Text style={styles.eyeIcon}>{mostrar ? '🙈' : '👁️'}</Text>
-        </TouchableOpacity>
-      </View>
-    </View>
-  );
-}
 
     if (passClean !== regConfirmPassword.trim()) {
       setMensajeError('Las contraseñas no coinciden.');
@@ -498,14 +527,11 @@ export default function App() {
                     onChangeText={setLoginEmail}
                   />
 
-                  <Text style={styles.label}>Contraseña</Text>
-                  <TextInput
-                    style={styles.input}
-                    placeholder="Ingresá tu contraseña"
-                    placeholderTextColor="#64748b"
-                    secureTextEntry
+                  <PasswordInput
+                    label="Contraseña"
                     value={loginPassword}
                     onChangeText={setLoginPassword}
+                    placeholder="Ingresá tu contraseña"
                   />
 
                   {mensajeError ? <Text style={styles.errorText}>{mensajeError}</Text> : null}
@@ -560,7 +586,8 @@ export default function App() {
                   <View style={styles.emailNoticeBox}>
                     <Text style={styles.emailNoticeText}>
                       ℹ️ Importante: Tu <Text style={{ fontWeight: 'bold' }}>mail</Text> será tu{' '}
-                      <Text style={{ fontWeight: 'bold' }}>nombre de usuario</Text> para ingresar a la app.
+                      <Text style={{ fontWeight: 'bold' }}>nombre de usuario</Text> para ingresar a la
+                      app.
                     </Text>
                   </View>
                   <TextInput
@@ -574,24 +601,15 @@ export default function App() {
                     onChangeText={setRegEmail}
                   />
 
-                  <Text style={styles.label}>Contraseña</Text>
-                  <TextInput
-                    style={styles.input}
-                    placeholder="Creá una contraseña segura"
-                    placeholderTextColor="#64748b"
-                    secureTextEntry
+                  <PasswordInput
+                    label="Contraseña"
                     value={regPassword}
                     onChangeText={setRegPassword}
+                    placeholder="Creá una contraseña segura"
                   />
 
                   {/* Indicadores de validación de contraseña */}
                   <View style={styles.validationBox}>
-                  <PasswordInput
-  label="Contraseña"
-  value={regPassword}
-  onChangeText={setRegPassword}
-  placeholder="Creá una contraseña segura"
-/>
                     <Text
                       style={[
                         styles.validationRule,
@@ -618,14 +636,11 @@ export default function App() {
                     </Text>
                   </View>
 
-                  <Text style={styles.label}>Confirmar contraseña</Text>
-                  <TextInput
-                    style={styles.input}
-                    placeholder="Repetí tu contraseña"
-                    placeholderTextColor="#64748b"
-                    secureTextEntry
+                  <PasswordInput
+                    label="Confirmar contraseña"
                     value={regConfirmPassword}
                     onChangeText={setRegConfirmPassword}
+                    placeholder="Repetí tu contraseña"
                   />
 
                   {mensajeError ? <Text style={styles.errorText}>{mensajeError}</Text> : null}
@@ -686,9 +701,7 @@ export default function App() {
           {/* CARTEL DE BIENVENIDA */}
           <View style={styles.welcomeBanner}>
             <Text style={styles.welcomeTitle}>¡Bienvenido/a, {nombreUsuario}! 👋</Text>
-            <Text style={styles.welcomeSubtitle}>
-              Usuario: {emailUsuario || nombreUsuario}
-            </Text>
+            <Text style={styles.welcomeSubtitle}>Usuario: {emailUsuario || nombreUsuario}</Text>
           </View>
 
           {/* TARJETA PRINCIPAL DE ESCANEO */}
@@ -772,9 +785,7 @@ export default function App() {
                     { backgroundColor: obtenerColorCAA(resultado.evaluacionCAA.clasificacion) },
                   ]}
                 >
-                  <Text style={styles.badgeText}>
-                    {resultado.evaluacionCAA.clasificacion}
-                  </Text>
+                  <Text style={styles.badgeText}>{resultado.evaluacionCAA.clasificacion}</Text>
                 </View>
               )}
 
@@ -1058,6 +1069,28 @@ const styles = StyleSheet.create({
     fontSize: 15,
     marginBottom: 14,
   },
+  passwordWrapper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#0f172a',
+    borderWidth: 1,
+    borderColor: '#334155',
+    borderRadius: 10,
+  },
+  passwordInput: {
+    flex: 1,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+    color: '#f8fafc',
+    fontSize: 15,
+  },
+  eyeButton: {
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+  },
+  eyeIcon: {
+    fontSize: 18,
+  },
   validationBox: {
     backgroundColor: '#0f172a',
     borderRadius: 8,
@@ -1125,29 +1158,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
   },
-  //ocultar/mostrar contraseña
-  passwordWrapper: {
-  flexDirection: 'row',
-  alignItems: 'center',
-  backgroundColor: '#0f172a',
-  borderWidth: 1,
-  borderColor: '#334155',
-  borderRadius: 10,
-},
-passwordInput: {
-  flex: 1,
-  paddingHorizontal: 14,
-  paddingVertical: 11,
-  color: '#f8fafc',
-  fontSize: 15,
-},
-eyeButton: {
-  paddingHorizontal: 12,
-  paddingVertical: 10,
-},
-eyeIcon: {
-  fontSize: 18,
-},
 
   // Principal
   container: {
