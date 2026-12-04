@@ -708,26 +708,16 @@ export default function App() {
           <View style={styles.scanCard}>
             <Text style={styles.scanTitle}>Escanear Producto</Text>
             <Text style={styles.scanHint}>
-              Tomá una foto al alimento o bebida comestible para analizar su tabla nutricional.
+              Apuntá con la cámara al producto que querés analizar.
             </Text>
 
-            <View style={styles.actionRow}>
-              <TouchableOpacity
-                style={[styles.actionBtn, styles.cameraBtn]}
-                onPress={() => seleccionarImagen(true)}
-                disabled={cargandoEscaneo}
-              >
-                <Text style={styles.actionBtnText}>📷 Escanear con Cámara</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={[styles.actionBtn, styles.galleryBtn]}
-                onPress={() => seleccionarImagen(false)}
-                disabled={cargandoEscaneo}
-              >
-                <Text style={styles.actionBtnText}>🖼️ Subir Foto</Text>
-              </TouchableOpacity>
-            </View>
+            <TouchableOpacity
+              style={[styles.actionBtn, styles.cameraBtn]}
+              onPress={() => seleccionarImagen(true)}
+              disabled={cargandoEscaneo}
+            >
+              <Text style={styles.actionBtnText}>📷 Escanear Producto</Text>
+            </TouchableOpacity>
           </View>
 
           {/* ACCESOS DIRECTOS: HISTORIAL DE CONSULTAS Y TOP 3 SALUDABLES */}
@@ -1247,7 +1237,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   actionBtn: {
-    flex: 1,
+    width: '100%',
     paddingVertical: 14,
     borderRadius: 10,
     alignItems: 'center',
